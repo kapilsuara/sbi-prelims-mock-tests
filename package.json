@@ -1,0 +1,19 @@
+{
+  "name": "sbi-prelims-mock-tests",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SBI Prelims mock tests: student and instructor portals on GitHub Pages, with a Supabase backend",
+  "scripts": {
+    "db:start": "supabase start -x studio,storage-api,imgproxy,realtime,edge-runtime,logflare,vector,postgres-meta,mailpit,supavisor",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "dev": "node tools/dev-server.mjs",
+    "instructor": "node tools/create-local-instructor.mjs",
+    "check:paper": "node tools/check-paper.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "supabase": "^3.7.0"
+  }
+}

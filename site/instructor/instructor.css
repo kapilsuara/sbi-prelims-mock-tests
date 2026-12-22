@@ -1,0 +1,25 @@
+/* Instructor portal: only what the shared theme does not cover. */
+.login { width: min(400px, calc(100vw - 32px)); margin: 14vh auto 0; }
+.login form { display: grid; gap: 16px; }
+.picker { width: min(300px, 60vw) !important; }
+tr.click { cursor: pointer; } tr.click:hover { background: var(--ground); }
+th button { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+th button:hover { color: var(--ink); text-decoration: underline; }
+td .row { flex-wrap: nowrap; justify-content: flex-end; }
+.search { max-width: 340px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.kpis { border: 1px solid var(--line); border-radius: var(--radius); }
+.dist { display: flex; align-items: flex-end; gap: 6px; height: 190px; }
+.dist div { flex: 1; display: grid; justify-items: center; align-content: end; height: 100%; font-size: .8rem; color: var(--ink-3); gap: 4px; }
+.dist i { display: block; width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; }
+.dist b { color: var(--ink); }
+.hbar { display: grid; gap: 6px; margin-bottom: 16px; }
+.hbar .meter-track { width: 100%; height: 10px; display: block; }
+.hbar i { display: block; height: 100%; background: var(--primary); }
+.q-item { border-top: 1px solid var(--line-2); padding: 14px 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; }
+.q-item .row { flex-wrap: nowrap; }
+.preview { border: 1px dashed var(--line); border-radius: 8px; padding: 14px; background: #fafbfd; }
+.option-row { display: grid; grid-template-columns: auto 20px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 8px; }
+.creds { font-family: ui-monospace, Consolas, monospace; }
+.section-row { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .section-row { grid-template-columns: 1fr 1fr; } .section-row > :first-child { grid-column: 1 / -1; } .q-item { grid-template-columns: 36px minmax(0, 1fr); } .q-item .row { grid-column: 2; } }

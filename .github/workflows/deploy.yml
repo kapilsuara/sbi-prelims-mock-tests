@@ -1,0 +1,50 @@
+# Publishes site/ to GitHub Pages on every push to main.
+# Needs two repository variables (Settings > Secrets and variables > Actions >
+# Variables): SUPABASE_URL and SUPABASE_KEY (the publishable key, never the secret one).
+name: Deploy portals
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fill in the backend address
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            # Still publish: the portals say "Not connected yet" until both are set.
+            echo "::warning::SUPABASE_URL or SUPABASE_KEY is not set, so nobody can sign in yet."; exit 0
+          fi
+          # A secret key would give every visitor full access to the database.
+          role=$(echo "$SUPABASE_KEY" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null || true)
+          case "$SUPABASE_KEY$role" in
+            sb_secret_*|*service_role*) echo "::error::SUPABASE_KEY is a secret key. Use the publishable key, and rotate this one."; exit 1;;
+          esac
+          jq -nr --arg u "$SUPABASE_URL" --arg k "$SUPABASE_KEY" \
+            '"window.APP_CONFIG = " + ({supabaseUrl: $u, supabaseKey: $k} | tojson) + ";"' > site/shared/config.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

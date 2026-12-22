@@ -1,0 +1,104 @@
+/* Student portal: sign-in, exam list and the exam screen. */
+
+/* ---- sign-in */
+.signin { min-height: 100dvh; display: grid; grid-template-columns: 1.15fr 1fr; }
+.signin-side { background: var(--navy); color: #fff; padding: clamp(28px, 6vw, 80px); display: grid; align-content: center; gap: 26px; }
+.signin-side h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.01em; }
+.signin-side p { color: #c6d5f0; max-width: 46ch; }
+.signin-side .strip li, .signin-side .strip b { color: #dfe8f8; }
+.signin-side .strip li:nth-child(2) .strip-bar { background: #fff; }
+.signin-side .strip li:nth-child(3) .strip-bar { background: #8fb4ee; }
+.signin-form { display: grid; align-content: center; justify-items: center; padding: 28px; }
+.signin-form form { width: min(360px, 100%); display: grid; gap: 16px; }
+.signin-form .btn { padding: 12px; }
+
+/* ---- exam list */
+.exam-card { display: grid; gap: 18px; }
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+/* ---- exam screen */
+.exam { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); background: var(--surface); user-select: none; -webkit-user-select: none; }
+.exam-head { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 18px; padding: 9px 18px; }
+.exam-head h1 { font-size: 1.05rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exam-head .who { margin-left: auto; text-align: right; font-size: .88rem; line-height: 1.3; }
+.exam-head .who small { display: block; color: #b9cbea; }
+.net { font-size: .82rem; color: #bfe8d2; white-space: nowrap; }
+.net::before { content: '●'; margin-right: 5px; }
+.net.off { color: #ffd28a; }
+.clock { background: #fff; color: var(--navy); border-radius: 7px; padding: 4px 14px; text-align: center; line-height: 1.15; }
+.clock small { display: block; font-size: .72rem; color: var(--ink-3); }
+.clock b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.clock.low { background: var(--bad); color: #fff; } .clock.low small { color: #ffe1de; }
+
+.sec-tabs { display: flex; gap: 4px; padding: 7px 14px 0; background: var(--line-2); border-bottom: 2px solid var(--primary); overflow-x: auto; }
+.sec-tab { border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: #f7f9fc; color: var(--ink-3); padding: 8px 16px; font-size: .92rem; white-space: nowrap; }
+.sec-tab.on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.sec-tab small { margin-left: 6px; opacity: .85; }
+
+.exam-main { display: grid; grid-template-columns: minmax(0, 1fr) 290px; min-height: 0; }
+.exam-work { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
+.q-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 9px 20px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.q-bar b { font-size: 1.02rem; }
+.q-bar .marks { color: var(--ink-3); }
+.zoom { margin-left: auto; display: flex; gap: 4px; }
+.zoom button { border: 1px solid var(--line); background: #fff; border-radius: 6px; min-width: 34px; height: 30px; font-size: .85rem; }
+.q-split { display: grid; min-height: 0; font-size: calc(1rem * var(--zoom, 1)); }
+.q-split.has-passage { grid-template-columns: 1fr 1fr; }
+.q-pane { overflow-y: auto; padding: 20px; min-width: 0; }
+.q-pane + .q-pane { border-left: 1px solid var(--line); }
+.q-passage h2 { font-size: 1em; margin-bottom: 12px; }
+.q-passage { background: #fafbfd; }
+.options { border: 0; margin: 20px 0 0; padding: 0; display: grid; gap: 9px; max-width: 760px; }
+.options label { display: flex; gap: 12px; align-items: baseline; border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; cursor: pointer; }
+.options label:hover { border-color: var(--primary); }
+.options label:has(:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.options input { flex: none; translate: 0 3px; }
+.actions { border-top: 1px solid var(--line); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 9px; background: #fafbfd; }
+.actions .push { margin-left: auto; }
+.palette-toggle { display: none; }
+
+.palette { border-left: 1px solid var(--line); background: #f5f8fd; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; min-height: 0; }
+.counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; padding: 14px; font-size: .82rem; line-height: 1.25; margin: 0; list-style: none; }
+.counts li { display: flex; gap: 8px; align-items: center; }
+.counts li:last-child { grid-column: 1 / -1; }
+.palette h2 { font-size: .95rem; padding: 9px 14px; background: var(--primary-soft); }
+.p-grid { overflow-y: auto; padding: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; align-content: start; }
+.p-foot { padding: 12px 14px; border-top: 1px solid var(--line); }
+.p-foot .btn { width: 100%; }
+.pq { position: relative; width: 40px; height: 34px; border: 1px solid #b9c4d6; background: #fff; color: var(--ink); border-radius: 6px; font-weight: 600; font-size: .9rem; display: inline-grid; place-items: center; flex: none; justify-self: center; }
+.pq.current { outline: 3px solid var(--navy); outline-offset: 1px; }
+.pq.answered { background: #1b8a57; border-color: #1b8a57; color: #fff; border-radius: 14px 14px 4px 4px; }
+.pq.not-answered { background: var(--bad); border-color: var(--bad); color: #fff; border-radius: 4px 4px 14px 14px; }
+.pq.marked, .pq.marked-answered { background: var(--marked); border-color: var(--marked); color: #fff; border-radius: 50%; width: 36px; height: 36px; }
+.pq.marked-answered::after { content: '✓'; position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: #1b8a57; color: #fff; font-size: .65rem; display: grid; place-items: center; border: 1px solid #fff; }
+
+/* Notices sit over the tabs, never over the answer buttons. */
+body:has(.exam) #toasts { top: 62px; bottom: auto; }
+
+/* ---- covers the paper while out of full screen */
+.gate { position: fixed; inset: 0; z-index: 20; background: var(--navy); display: grid; place-items: center; padding: 20px; }
+.gate .card { max-width: 520px; display: grid; gap: 14px; text-align: center; justify-items: center; }
+.gate-clock { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 960px) {
+    .signin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .signin-side { padding: 28px 22px; gap: 18px; }
+    .exam-main { grid-template-columns: minmax(0, 1fr); }
+    .palette-toggle { display: inline-flex; }
+    .palette { position: fixed; inset: 0 0 0 auto; width: min(320px, 88vw); z-index: 10; box-shadow: -10px 0 40px rgb(10 25 55 / .3); visibility: hidden; translate: 100% 0; transition: translate .18s, visibility .18s; }
+    .palette.open { visibility: visible; translate: 0 0; }
+    .palette-shade { position: fixed; inset: 0; z-index: 9; background: rgb(13 27 56 / .45); border: 0; }
+    .q-split.has-passage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 42%) minmax(0, 1fr); }
+    .q-pane + .q-pane { border-left: 0; border-top: 3px solid var(--line); }
+}
+@media (max-width: 640px) {
+    .exam-head { padding: 8px 12px; gap: 10px; }
+    .exam-head .who { display: none; }
+    .clock { margin-left: auto; }
+    .net { font-size: 0; } .net::before { font-size: .9rem; margin: 0; }
+    .q-bar { padding: 8px 14px; }
+    .q-pane { padding: 14px; }
+    .actions { padding: 8px 10px; gap: 7px; }
+    .actions .btn { padding: 9px 11px; font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) { .palette { transition: none; } }

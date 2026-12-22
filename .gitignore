@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+npm-debug.log*
+.DS_Store
+logs/
+
+# Question papers with answer keys, and the reference PDFs. GitHub Pages on a
+# free plan needs a public repository, so these must never be committed.
+private/
+sbiExam/
+
+# Supabase CLI state
+supabase/.temp/
+supabase/.branches/
+
+# Local Claude Code MCP setup
+.mcp.json
