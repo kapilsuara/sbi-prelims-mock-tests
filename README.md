@@ -1,4 +1,4 @@
-# SBI Prelims mock tests
+# SBI mock tests
 
 Two web portals on GitHub Pages, sharing one Supabase database:
 
@@ -83,6 +83,6 @@ private/              question papers; never committed
 
 One limit to know: section locking happens in the browser. A technically skilled student could change an earlier section's answers after its time ends, though not see the key or gain total time.
 
-## Adding SBI Mains later
+## SBI Mains
 
-An exam is stored as a list of sections with their own question count, time and marks, so the objective papers need only a new entry in `site/shared/exam-types.js` and a paper file. The descriptive paper (essay and letter) will need a new answer type and manual marking.
+The objective paper is supported: 170 questions, 200 marks and 3 hours in four timed sections with different marks. The pattern is in `site/shared/exam-types.js`; add an entry there to support another exam. The descriptive paper is not supported. It would need a typed-answer question and manual marking.

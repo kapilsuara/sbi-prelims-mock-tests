@@ -3,8 +3,9 @@
    with the exam. To support another pattern, add an entry here. */
 
 const min = m => m * 60;
-const section = (name, count, minutes, topics) =>
-    ({ name, count, durationSeconds: min(minutes), marksCorrect: 1, marksNegative: 0.25, topics });
+// A wrong answer costs a quarter of the question's marks.
+const section = (name, count, minutes, topics, marks = 1) =>
+    ({ name, count, durationSeconds: min(minutes), marksCorrect: marks, marksNegative: marks / 4, topics });
 
 const ENGLISH = ['Reading Comprehension', 'Cloze Test', 'Para Jumbles', 'Error Detection', 'Phrase Replacement',
     'Word Swap', 'Spelling', 'Fillers', 'Double Fillers', 'Sentence Rearrangement', 'Phrasal Verbs', 'Vocabulary'];
@@ -14,6 +15,9 @@ const QUANT = ['Simplification', 'Approximation', 'Number Series', 'Quadratic Eq
     'Data Interpretation', 'Data Sufficiency'];
 const REASONING = ['Puzzle', 'Seating Arrangement', 'Syllogism', 'Inequality', 'Coding-Decoding', 'Blood Relations',
     'Direction & Distance', 'Order & Ranking', 'Alphanumeric Series', 'Alphabet Test', 'Input-Output', 'Data Sufficiency'];
+const DATA_ANALYSIS = ['Data Interpretation', 'Missing Data Interpretation', 'Caselet', 'Data Sufficiency', 'Quantity Comparison',
+    'Quadratic Equations', 'Number System', 'Mixture', 'Mensuration', 'Probability', 'Time, Speed & Distance'];
+const AWARENESS = ['Current Affairs', 'Banking Awareness', 'Economy', 'Static Awareness'];
 
 export const EXAM_TYPES = {
     'sbi-prelims': {
@@ -28,14 +32,22 @@ export const EXAM_TYPES = {
                 section('Quantitative Aptitude', 35, 20, QUANT),
                 section('Reasoning Ability', 35, 20, REASONING)] }
         ]
+    },
+    'sbi-mains': {
+        label: 'SBI Mains',
+        variants: [
+            { label: 'Objective paper (170 questions, 200 marks)', sections: [
+                section('Reasoning & Computer Aptitude', 40, 50, [...REASONING, 'Critical Reasoning', 'Computer Aptitude'], 1.5),
+                section('Data Analysis & Interpretation', 30, 45, DATA_ANALYSIS, 2),
+                section('General, Economy & Banking Awareness', 60, 45, AWARENESS),
+                section('English Language', 40, 40, [...ENGLISH, 'Idioms', 'Sentence Improvement', 'Paragraph Completion', 'Odd Sentence Out', 'Column Matching'], 0.5)] }
+        ]
     }
 };
 
 export const examTypeLabel = type => (EXAM_TYPES[type] || { label: type }).label;
 
-export function topicsFor(sectionName) {
-    for (const t of Object.values(EXAM_TYPES))
-        for (const v of t.variants)
-            for (const s of v.sections) if (s.name === sectionName) return s.topics;
-    return [];
-}
+/* English Language is in both exams, so its topics are merged. */
+export const topicsFor = sectionName => [...new Set(Object.values(EXAM_TYPES)
+    .flatMap(t => t.variants.flatMap(v => v.sections))
+    .filter(s => s.name === sectionName).flatMap(s => s.topics))];

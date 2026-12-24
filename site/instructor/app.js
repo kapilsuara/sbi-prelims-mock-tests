@@ -19,7 +19,7 @@ async function route() {
     const page = PAGES[name] ? name : 'results';
     const mine = ++visit;
     const active = { report: 'results', exam: 'exams' }[page] || page;
-    app.innerHTML = `<header class="topbar"><a class="brand" href="#/results">SBI Prelims <span>Instructor</span></a>
+    app.innerHTML = `<header class="topbar"><a class="brand" href="#/results">SBI <span>Instructor</span></a>
         <nav aria-label="Main">${NAV.map(([k, label]) => `<a href="#/${k}" class="${k === active ? 'on' : ''}" ${k === active ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
         <div class="who"><span>${esc(admin.email)}</span><button class="link" id="signOut">Sign out</button></div></header>
         <main class="page" id="page"><p class="empty">Loading…</p></main>
@@ -43,7 +43,7 @@ async function route() {
 }
 
 function signIn(notice) {
-    app.innerHTML = `<main class="login card"><form><div><h1>Instructor sign in</h1><p class="muted">SBI Prelims mock tests</p></div>
+    app.innerHTML = `<main class="login card"><form><div><h1>Instructor sign in</h1><p class="muted">SBI mock tests</p></div>
         ${notice ? `<p class="note">${esc(notice)}</p>` : ''}
         <label class="field">Email<input name="email" type="email" autocomplete="username" required autofocus></label>
         <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>

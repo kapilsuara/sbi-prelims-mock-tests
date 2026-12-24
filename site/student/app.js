@@ -14,7 +14,7 @@ let inExam = false, retry = null;
 
 const frame = html => {
     const me = student.current;
-    app.innerHTML = `<header class="topbar"><a class="brand" href="#/">SBI Prelims <span>Mock Tests</span></a>
+    app.innerHTML = `<header class="topbar"><a class="brand" href="#/">SBI <span>Mock Tests</span></a>
         <div class="who"><span>${esc(me.name)} · ${esc(me.rollNo)}</span><button class="link" id="signOut">Sign out</button></div></header>
         <main class="page">${html}</main>
         <footer class="foot">Independent practice platform. Not affiliated with or endorsed by State Bank of India.</footer>`;
@@ -45,9 +45,10 @@ async function route() {
 
 function signIn(notice) {
     app.innerHTML = `<div class="signin">
-        <section class="signin-side"><h1>SBI Prelims mock tests</h1>
-            <p>Full-length papers on the real pattern: 100 questions in 60 minutes, each section with its own 20-minute clock.</p>
-            ${sectionStrip(EXAM_TYPES['sbi-prelims'].variants[0].sections)}</section>
+        <section class="signin-side"><h1>SBI mock tests</h1>
+            <p>Full-length Prelims and Mains papers on the real pattern, with a separate clock for each section.</p>
+            <h2>Prelims</h2>${sectionStrip(EXAM_TYPES['sbi-prelims'].variants[0].sections)}
+            <h2>Mains</h2>${sectionStrip(EXAM_TYPES['sbi-mains'].variants[0].sections)}</section>
         <main class="signin-form"><form>
             <h2>Student sign in</h2>
             ${notice ? `<p class="note">${esc(notice)}</p>` : ''}

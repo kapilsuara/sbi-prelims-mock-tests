@@ -183,8 +183,8 @@ const editSections = sections => dialog({
         <label class="field">Name<input name="name${i}" value="${esc(s.name)}" required></label>
         <label class="field">Questions<input type="number" name="count${i}" min="1" max="300" value="${s.question_count}" required></label>
         <label class="field">Minutes<input type="number" name="min${i}" min="0.5" max="240" step="0.5" value="${s.duration_seconds / 60}" required></label>
-        <label class="field">Marks if correct<input type="number" name="pos${i}" min="0.01" step="0.01" value="${Number(s.marks_correct)}" required></label>
-        <label class="field">Marks lost if wrong<input type="number" name="neg${i}" min="0" step="0.01" value="${Number(s.marks_negative)}" required></label></div>`).join('')}`,
+        <label class="field">Marks if correct<input type="number" name="pos${i}" min="0.125" step="any" value="${Number(s.marks_correct)}" required></label>
+        <label class="field">Marks lost if wrong<input type="number" name="neg${i}" min="0" step="any" value="${Number(s.marks_negative)}" required></label></div>`).join('')}`,
     onSubmit: async f => {
         for (const [i, s] of sections.entries()) {
             const v = k => f[`${k}${i}`].value;
